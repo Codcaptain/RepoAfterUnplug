@@ -1,0 +1,317 @@
+<mvc:View
+    controllerName="com.incture.form.project1.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:form="sap.ui.layout.form"
+    xmlns:core="sap.ui.core"
+    xmlns:tnt="sap.tnt"
+    displayBlock="true"
+    xmlns:u="sap.ui.unified"
+>
+    <form:SimpleForm
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanL="3"
+        labelSpanM="3"
+        columnsL="1"
+        columnsM="2"
+        class="sapUiSmallMarginEnd formBackground"
+    >
+        <Label
+            text="Request Type"
+            design="Bold"
+        />
+        <ComboBox
+            width="20rem"
+            selectedKey="{localJsonModel>/requestType}"
+            selectionChange="onClearSelection"
+        >
+            <core:Item
+                key="UsrPrvsing"
+                text="User Provisioning"
+            />
+            <core:Item
+                key="ContentSync"
+                text="Content Sync"
+            />
+            <core:Item
+                key="ReportIssue"
+                text="Report Issue/Enhancements"
+            />
+        </ComboBox>
+        <Label
+            text="Activity"
+            design="Bold"
+            visible="{parts:['localJsonModel>/requestType'], formatter: '.formatter.fnHandleReqTypeBasedVisibility'}"
+        />
+        <ComboBox
+            id="idActivity"
+            width="20rem"
+            visible="{parts:['localJsonModel>/requestType'], formatter: '.formatter.fnHandleReqTypeBasedVisibility'}"
+            selectedKey="{localJsonModel>/userActivity}"
+            selectionChange="onSelectedActivity"
+        >
+            <core:Item
+                key="create"
+                text="Create New User"
+            />
+            <core:Item
+                key="edit"
+                text="Edit Existing User"
+            />
+            <core:Item
+                key="delete"
+                text="Delete User"
+            />
+        </ComboBox>
+        <Label
+            id="idEnvironment"
+            text="Environment"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <ComboBox
+            width="20rem"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        >
+            <core:Item
+                key="Live"
+                text="Live"
+            />
+            <core:Item
+                key="Test"
+                text="Test"
+            />
+        </ComboBox>
+        <Label
+            text="First Name"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+            width="20rem"
+            maxLength="80"
+
+        />
+        <Label
+            text="Last Name"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+            width="20rem"
+            maxLength="80"
+
+        />
+        <Label
+            text="Email"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+            width="20rem"
+            maxLength="80"
+
+        />
+        <Label
+            text="User Type"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <ComboBox
+            width="20rem"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+            selectedKey="{localJsonModel>/userType}"
+        >
+            <core:Item
+                key="External"
+                text="External"
+            />
+            <core:Item
+                key="Internal"
+                text="Internal"
+            />
+        </ComboBox>
+        <Label
+            text="Access"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <VBox
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        >
+            <CheckBox
+                text="My Details"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeVisibility'}"
+            />
+            <CheckBox
+                text="Marketing, Technical Service and Sustainability"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeVisibility'}"
+            />
+            <CheckBox
+                text="RanpakTrak"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeExternalVisibility'}"
+            />
+            <CheckBox
+                text="User Provisioning Dashboard"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeInternalVisibility'}"
+            />
+        </VBox>
+        <Label
+            text="Customer BP record"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityVisibility'}"
+            width="20rem"
+            maxLength="80"
+
+        />
+
+        <Label
+            text="Environment"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityEditVisibility'}"
+        />
+        <ComboBox
+            width="20rem"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityEditVisibility'}"
+        >
+            <core:Item
+                key="Live"
+                text="Live"
+            />
+            <core:Item
+                key="Test"
+                text="Test"
+            />
+        </ComboBox>
+        <Label
+            text="Email"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityEditVisibility'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityEditVisibility'}"
+            width="20rem"
+            maxLength="80"
+
+        />
+        <Label
+            text="Access"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityEditVisibility'}"
+        />
+        <VBox
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityEditVisibility'}"
+        >
+            <CheckBox
+                text="My Details"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeVisibility'}"
+            />
+            <CheckBox
+                text="Marketing, Technical Service and Sustainability"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeVisibility'}"
+            />
+            <CheckBox
+                text="RanpakTrak"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeExternalVisibility'}"
+            />
+            <CheckBox
+                text="User Provisioning Dashboard"
+                selected="false"
+                visible="{parts:['localJsonModel>/userType'], formatter:'.formatter.fnHandleUserTypeInternalVisibility'}"
+            />
+        </VBox>
+
+        <Label
+            text="Environment"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityDeleteVisibility'}"
+        />
+        <ComboBox
+            width="20rem"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityDeleteVisibility'}"
+        >
+            <core:Item
+                key="Live"
+                text="Live"
+            />
+            <core:Item
+                key="Test"
+                text="Test"
+            />
+        </ComboBox>
+        <Label
+            text="Email"
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityDeleteVisibility'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/userActivity'], formatter:'.formatter.fnHandleActivityDeleteVisibility'}"
+            width="20rem"
+            maxLength="80"
+
+        />
+
+        <Label
+            text="Space"
+            visible="{parts:['localJsonModel>/requestType'], formatter:'.formatter.fnHandleReqTypeContentSync'}"
+        />
+        <ComboBox
+            visible="{parts:['localJsonModel>/requestType'], formatter:'.formatter.fnHandleReqTypeContentSync'}"
+            width="20rem"
+        >
+            <core:Item
+                text="Marketing"
+                key="Marketing"
+            />
+            <core:Item
+                text="Technical Service"
+                key="TechService"
+            />
+        </ComboBox>
+
+        <u:FileUploader
+            id="fileUploader"
+            name="myFileUpload"
+            uploadUrl="upload/"
+            tooltip="Upload your file to the local server"
+            uploadComplete="handleUploadComplete"
+            change="handleValueChange"
+            typeMissmatch="handleTypeMissmatch"
+            style="Emphasized"
+            fileType="txt,jpg"
+            placeholder="Choose a file for Upload..."
+            visible="{parts:['localJsonModel>/requestType'], formatter:'.formatter.fnHandleReqTypeContentSync'}"
+        >
+            <u:parameters>
+                <u:FileUploaderParameter
+                    name="Accept-CH"
+                    value="Viewport-Width"
+                />
+                <u:FileUploaderParameter
+                    name="Accept-CH"
+                    value="Width"
+                />
+                <u:FileUploaderParameter
+                    name="Accept-CH-Lifetime"
+                    value="86400"
+                />
+            </u:parameters>
+        </u:FileUploader>
+        <Button
+            text="Upload File"
+            press="handleUploadPress"
+            visible="{parts:['localJsonModel>/requestType'], formatter:'.formatter.fnHandleReqTypeContentSync'}"
+        />
+        <Label
+            text="Issue Description"
+            visible="{parts:['localJsonModel>/requestType'], formatter:'.formatter.fnHandleReportIssue'}"
+        />
+        <Input
+            visible="{parts:['localJsonModel>/requestType'], formatter:'.formatter.fnHandleReportIssue'}"
+            fieldWidth="50%"
+            maxLength="80"
+        />
+    </form:SimpleForm>
+</mvc:View>
