@@ -8,6 +8,7 @@
     displayBlock="true"
     xmlns:u="sap.ui.unified"
 >
+<Label text="SOMECHANGES To SEE"></Label>
     <form:SimpleForm
         editable="true"
         layout="ResponsiveGridLayout"
